@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title> Hotel Swagat</title>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script type="text/javascript" src="dist/pickmeup.min.js"></script>
+    <script type="text/javascript" src="dist/handleCounter.js"></script>
+    <link rel="stylesheet" type="text/css" href="css/pickmeup.css">
+    <link rel="stylesheet" type="text/css" href="css/handle-counter.min.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet">
+    <style>
+      .tm-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      h1.tm-logo {
+        color: #d4af37;
+        font-size: 28px;
+        margin: 10px 0;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        letter-spacing: 2px;
+        text-align: center;
+        width: 100%;
+      }
+      /* Map styling */
+      #map {
+        width: 100%;
+        height: 320px;
+        border-radius: 6px;
+        margin-top: 12px;
+      }
+    </style>
+    <script type="text/javascript" src="dist/jquery.scrollUp.js"></script>
+     <script type="text/javascript" src="dist/demo.js"></script>
+
+    
+    <script async defer
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB3tO4SQlk9ZVpuhRXlmNfYh37e63-Li2k&callback=initMap">
+    </script>
+
+    <script>
+    // Initialize Google Map when API calls back. Ensures DOM element exists.
+    window.initMap = function() {
+      function createMap() {
+        // Kopargaon, Maharashtra, India
+        var hotelLatLng = { lat: 19.8295, lng: 74.4646 };
+        var mapEl = document.getElementById('map');
+        if (!mapEl) return;
+        var map = new google.maps.Map(mapEl, {
+          zoom: 13,
+          center: hotelLatLng,
+          disableDefaultUI: false
+        });
+        var marker = new google.maps.Marker({
+          position: hotelLatLng,
+          map: map,
+          title: 'Hotel Swagat - Kopargaon'
+        });
+        var infowindow = new google.maps.InfoWindow({
+          content: '<strong>Hotel Swagat</strong><br>Kopargaon, Maharashtra, India'
+        });
+        marker.addListener('click', function() { infowindow.open(map, marker); });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', createMap);
+      } else {
+        createMap();
+      }
+    };
+    </script>
+
+    <style>
+      #map { width: 100%; height: 320px; border-radius: 6px; margin-top: 12px; }
+    </style>
+
+ 
+    
+    </head>
+    
+<body>
+    <header class="tm-header">
+        <h1 class="tm-logo">Hotel Swagat</h1>
+        <nav class="tm-nav">
+       <div>
+            <ul>
+                <li class="tm-list"><a href="index.html">Home</a></li>
+                <li class="tm-list"><a href="explore.html">Explore</a></li>
+                <li class="tm-list"><a href="rooms.html">Rooms</a></li>
+                <li class="tm-list"><a href="bb.html">Booking</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>    
+            </div>
+        </nav>
+    </header>
+    
+    
+    <section class="tm-main">
+           <p>Contact</p>
+    </section>
+    
+    
+    
+    <section class="tm-booking">
+    
+    <form id="contactForm">
+        <div class="tm-form1">
+    <input type="text" name="name" placeholder="Name" required>  
+    <input type="email" name="email" placeholder="E-mail" required> 
+            <textarea name="message" placeholder="Your message..." rows="4" required></textarea>
+   
+            <input type="submit" id="sub2" value="Send">
+
+    </div>
+        </form>
+        <div id="contactStatus" style="display:none; margin-top:16px; padding:14px; border-radius:10px; max-width:540px;">
+        </div>
+        
+        <div class="vertical-line"> </div>
+        
+    <div class="tm-form2">
+   <div class="tm-cl">
+        <p class="here">We are situated over here</p><img id="place" src="images/placeholder.png">
+
+        <div id="map"></div>
+
+     
+    </div>
+    </div>
+        
+  </section>
+  
+  <script>
+    const API_URL = 'http://localhost:5000/api';
+    const statusEl = document.getElementById('contactStatus');
+
+    function setContactStatus(message, success) {
+      statusEl.style.display = 'block';
+      statusEl.textContent = message;
+      statusEl.style.background = success ? '#e6ffed' : '#fff3f3';
+      statusEl.style.border = success ? '1px solid #2ecc71' : '1px solid #e74c3c';
+      statusEl.style.color = success ? '#145a32' : '#7a1f1f';
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const formData = {
+        name: document.querySelector('input[name="name"]').value,
+        email: document.querySelector('input[name="email"]').value,
+        message: document.querySelector('textarea[name="message"]').value
+      };
+      
+      try {
+        const response = await fetch(API_URL + '/contacts', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          setContactStatus('✅ ' + result.message, true);
+          document.getElementById('contactForm').reset();
+        } else {
+          setContactStatus('❌ Error: ' + (result.error || 'Unable to submit form'), false);
+        }
+      } catch (error) {
+        setContactStatus('⚠️ Backend not running. Please start the server: npm start in the backend folder', false);
+        console.error('Error:', error);
+      }
+    });
+  </script>
+  <script>
+    // Initialize Google Map (callback from API script)
+    function initMap() {
+      const coords = { lat: 21.3069, lng: -157.8583 }; // Honolulu (example)
+      const map = new google.maps.Map(document.getElementById('map'), {
+        center: coords,
+        zoom: 14,
+        disableDefaultUI: false,
+      });
+
+      const marker = new google.maps.Marker({
+        position: coords,
+        map: map,
+        title: 'Hotel Swagat'
+      });
+
+      const info = new google.maps.InfoWindow({
+        content: '<strong>Hotel Swagat</strong><br>415, Park Avenu, Hawai'
+      });
+
+      marker.addListener('click', function() {
+        info.open(map, marker);
+      });
+    }
+  </script>
+    
+    
+    <footer class="tm-footer">
+        <div class="tm-us">
+        <p class="bold">About Us</p>
+        <p>We are a part of chain of luxury hotels 
+            which extends all over the world. We 
+            provide a luxorious stay with various value
+            added and free services which will make
+            you visit us over and over again.</p>    
+        </div>
+       
+        <div class="tm-address">
+        <p class="bold">Address</p>
+        <p>415, Park Avenu, Hawai
+            Phone : (211) 9275693451
+            Email : swagat@info.com</p>    
+        </div>
+        <br/>
+    <div class="tm-media">
+        <a href="#"> <img src="images/fb.png"></a>
+        <a href="#"> <img src="images/G.png"> </a>
+        <a href="#"> <img src="images/twittr.png"> </a>
+        <a href="#">  <img src="images/insta.png"> </a>
+        
+        </div>
+<!--        <a href="#">  <img class="tm-up" src="images/up.png"> </a>-->
+    </footer>
+    
+
+    
+    </body>
+    
+</html>
+    

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title> Hotel Swagat</title>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script type="text/javascript" src="dist/pickmeup.min.js"></script>
+    <script type="text/javascript" src="dist/handleCounter.js"></script>
+    <link rel="stylesheet" type="text/css" href="css/pickmeup.css">
+    <link rel="stylesheet" type="text/css" href="css/handle-counter.min.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet">
+    <style>
+      .tm-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      h1.tm-logo {
+        color: #d4af37;
+        font-size: 28px;
+        margin: 10px 0;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        letter-spacing: 2px;
+        text-align: center;
+        width: 100%;
+      }
+      .booking-summary {
+        border: 1px solid rgba(255,255,255,0.18);
+        background: rgba(255,255,255,0.08);
+        padding: 18px;
+        border-radius: 12px;
+        max-width: 440px;
+        margin: 24px auto 0;
+        color: #fff;
+      }
+      .booking-summary h2 {
+        font-size: 22px;
+        margin-bottom: 14px;
+      }
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 10px;
+      }
+      .summary-row span {
+        display: inline-block;
+      }
+      .summary-total {
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: #ffd700;
+      }
+    </style>
+    <script type="text/javascript" src="dist/jquery.scrollUp.js"></script>
+     <script type="text/javascript" src="dist/demo.js"></script>
+
+    
+    
+    </head>
+    
+<body>
+    <header class="tm-header">
+        <h1 class="tm-logo">Hotel Swagat</h1>
+        <nav class="tm-nav">
+       <div>
+            <ul>
+                <li class="tm-list"><a href="index.html">Home</a></li>
+                <li class="tm-list"><a href="explore.html">Explore</a></li>
+                <li class="tm-list"><a href="rooms.html">Rooms</a></li>
+                <li class="tm-list"><a href="bb.html">Booking</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>    
+            </div>
+        </nav>
+    </header>
+    
+    
+    <section class="tm-main">
+           <p>Booking</p>
+    </section>
+    
+    
+    
+    <section class="tm-booking">
+    
+    <form id="bookingForm">
+        <div class="tm-form1">
+    <input type="text" name="name" placeholder="Name" required>  
+    <input type="email" name="email" placeholder="E-mail" required> 
+    <input type="tel" name="phone" placeholder="Phone Number" required>
+    <label  for="rooms" id="inlinelable">Rooms</label>
+    <select name="room_type" id="rooms" required>
+        <option value="">Select Room Type</option>
+        <option value="Luxury Suite">Luxury Suite</option>
+        <option value="Delux Suite">Delux Suite</option>
+        <option value="Premier Suite">Premier Suite</option>
+        <option value="Luxury Room">Luxury Room</option>
+        <option value="Delux Room">Delux Room</option>
+        <option value="Premier Room">Premier Room</option>
+    </select> 
+            
+            
+            
+
+            
+            
+    <div class="tm-num1" id="handleCounter1">    
+    <label for="number1" >Number of Rooms</label><br/>
+        <button type="button" class="counter-minus btn btn-primary">- </button>
+        <input type="text" name="number1" id="number1" value="1">
+         <button type="button" class="counter-plus btn btn-primary">+  </button>
+        </div>
+    <div class="tm-num2" id="handleCounter2">      
+        <label for="number2">Number of Guests</label><br/>
+        <button type="button" class="counter-minus btn btn-primary">-</button>
+        <input type="text" name="guests" id="number2" value="1" required>
+            <button type="button" class="counter-plus btn btn-primary">+</button>
+            </div>
+              
+            
+            
+  
+    
+    </div>
+        
+        <div class="vertical-line"> </div>
+        
+    <div class="tm-form2">
+   <div class="tm-cl">
+        <label for="date1" class="arrival">Check-In Date</label>
+     <input type="date" name="check_in" id="check_in" required> 
+        
+        <label for="date2" class="arrival">Check-Out Date</label>
+     <input type="date" name="check_out" id="check_out" required>
+     
+     <label for="message">Special Requests</label>
+     <textarea name="message" id="message" placeholder="Any special requests?" rows="3" style="width: 100%; padding: 8px;"></textarea>
+     
+     <input type="submit" id="sub" value="Proceed">
+    </div>
+    </div>
+      </form>
+      <div id="bookingSummary" class="booking-summary" aria-live="polite">
+        <h2>Booking summary</h2>
+        <div class="summary-row"><span>Room type</span><span id="summaryRoom">—</span></div>
+        <div class="summary-row"><span>Rooms</span><span id="summaryRooms">1</span></div>
+        <div class="summary-row"><span>Guests</span><span id="summaryGuests">1</span></div>
+        <div class="summary-row"><span>Stay length</span><span id="summaryNights">0 nights</span></div>
+        <div class="summary-row"><span>Price / night</span><span id="summaryRate">$0</span></div>
+        <div class="summary-row summary-total"><span>Total estimate</span><span id="summaryTotal">$0</span></div>
+        <p id="summaryMessage" style="margin-top:12px;color:#f1c40f;"></p>
+      </div>
+      <div id="confirmationMessage" role="status" aria-live="polite" style="display:none;margin-top:16px;padding:12px;border-radius:6px;"></div>
+  </section>
+  
+  <script>
+    const API_URL = 'http://localhost:5000/api';
+    const ROOM_PRICES = {
+      'Luxury Suite': 1999.99,
+      'Delux Suite': 1599.99,
+      'Premier Suite': 1299.99,
+      'Luxury Room': 999.99,
+      'Delux Room': 599.99,
+      'Premier Room': 399.99
+    };
+    const roomTypeEl = document.querySelector('select[name="room_type"]');
+    const roomCountEl = document.querySelector('input[name="number1"]');
+    const guestsEl = document.querySelector('input[name="guests"]');
+    const checkInEl = document.querySelector('input[name="check_in"]');
+    const checkOutEl = document.querySelector('input[name="check_out"]');
+
+    function formatPrice(value) {
+      return '$' + value.toFixed(2);
+    }
+
+    function getQueryParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    function computeNights(checkIn, checkOut) {
+      const start = new Date(checkIn);
+      const end = new Date(checkOut);
+      if (isNaN(start.valueOf()) || isNaN(end.valueOf())) return 0;
+      const diff = end - start;
+      return diff > 0 ? Math.round(diff / (1000 * 60 * 60 * 24)) : 0;
+    }
+
+    function updateBookingSummary() {
+      const roomType = roomTypeEl.value || '—';
+      const rooms = parseInt(roomCountEl.value, 10) || 1;
+      const guests = parseInt(guestsEl.value, 10) || 1;
+      const nights = computeNights(checkInEl.value, checkOutEl.value);
+      const price = ROOM_PRICES[roomType] || 0;
+      const total = price * rooms * nights;
+
+      document.getElementById('summaryRoom').textContent = roomType;
+      document.getElementById('summaryRooms').textContent = rooms;
+      document.getElementById('summaryGuests').textContent = guests;
+      document.getElementById('summaryNights').textContent = nights + ' night' + (nights === 1 ? '' : 's');
+      document.getElementById('summaryRate').textContent = formatPrice(price);
+      document.getElementById('summaryTotal').textContent = formatPrice(total);
+
+      const messageEl = document.getElementById('summaryMessage');
+      if (!roomType || roomType === '') {
+        messageEl.textContent = 'Choose a room type to see the estimate.';
+      } else if (nights === 0) {
+        messageEl.textContent = 'Pick valid check-in and check-out dates.';
+      } else {
+        messageEl.textContent = `This estimate is based on ${rooms} room${rooms === 1 ? '' : 's'} for ${nights} night${nights === 1 ? '' : 's'}.`;
+      }
+    }
+
+    function setRoomFromQueryParam() {
+      const selectedRoom = getQueryParam('room');
+      if (selectedRoom) {
+        const decodedRoom = decodeURIComponent(selectedRoom);
+        const option = Array.from(roomTypeEl.options).find(o => o.value === decodedRoom);
+        if (option) {
+          roomTypeEl.value = decodedRoom;
+        }
+      }
+    }
+
+    roomTypeEl.addEventListener('change', updateBookingSummary);
+    roomCountEl.addEventListener('input', updateBookingSummary);
+    guestsEl.addEventListener('input', updateBookingSummary);
+    checkInEl.addEventListener('change', updateBookingSummary);
+    checkOutEl.addEventListener('change', updateBookingSummary);
+
+    setRoomFromQueryParam();
+    updateBookingSummary();
+
+    document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const formData = {
+        name: document.querySelector('input[name="name"]').value,
+        email: document.querySelector('input[name="email"]').value,
+        phone: document.querySelector('input[name="phone"]').value,
+        room_type: document.querySelector('select[name="room_type"]').value,
+        check_in: document.querySelector('input[name="check_in"]').value,
+        check_out: document.querySelector('input[name="check_out"]').value,
+        rooms: parseInt(document.querySelector('input[name="number1"]').value, 10),
+        guests: parseInt(document.querySelector('input[name="guests"]').value, 10),
+        message: document.querySelector('textarea[name="message"]').value
+      };
+
+      try {
+        const response = await fetch(API_URL + '/bookings', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData)
+        });
+
+        const result = await response.json();
+
+        const msgEl = document.getElementById('confirmationMessage');
+        if (result.success) {
+          msgEl.style.display = 'block';
+          msgEl.style.background = '#e6ffed';
+          msgEl.style.border = '1px solid #2ecc71';
+          msgEl.style.color = '#145a32';
+          msgEl.textContent = '✅ Booking confirmed! Booking ID: ' + result.booking_id;
+          document.getElementById('bookingForm').reset();
+          setRoomFromQueryParam();
+          updateBookingSummary();
+        } else {
+          msgEl.style.display = 'block';
+          msgEl.style.background = '#fff3f3';
+          msgEl.style.border = '1px solid #e74c3c';
+          msgEl.style.color = '#7a1f1f';
+          msgEl.textContent = '❌ Error: ' + (result.error || 'Unable to create booking');
+        }
+      } catch (error) {
+        const msgEl = document.getElementById('confirmationMessage');
+        msgEl.style.display = 'block';
+        msgEl.style.background = '#fff7e6';
+        msgEl.style.border = '1px solid #f39c12';
+        msgEl.style.color = '#6b4a00';
+        msgEl.textContent = '⚠️ Backend not running. Start the server: npm start in the backend folder.';
+        console.error('Error:', error);
+      }
+    });
+  </script>
+    
+    
+    <footer class="tm-footer">
+        <div class="tm-us">
+        <p class="bold">About Us</p>
+        <p>We are a part of chain of luxury hotels 
+            which extends all over the world. We 
+            provide a luxorious stay with various value
+            added and free services which will make
+            you visit us over and over again.</p>    
+        </div>
+       
+        <div class="tm-address">
+        <p class="bold">Address</p>
+        <p>415, Park Avenu, Hawai
+            Phone : (211) 9275693451
+            Email : swagat@info.com</p>    
+        </div>
+        <br/>
+    <div class="tm-media">
+        <a href="#"> <img src="images/fb.png"></a>
+        <a href="#"> <img src="images/G.png"> </a>
+        <a href="#"> <img src="images/twittr.png"> </a>
+        <a href="#">  <img src="images/insta.png"> </a>
+        
+        </div>
+<!--        <a href="#">  <img class="tm-up" src="images/up.png"> </a>-->
+    </footer>
+    
+
+    
+    </body>
+    
+</html>
+    
